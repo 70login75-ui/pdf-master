@@ -962,7 +962,7 @@ async function placeImageItem(dataURL, widthFrac = 0.32) {
   state.selectedId = item.id;
   setTool('select');
   paint(); renderProps();
-  toast('끌어서 위치를 옮기고, 오른쪽 아래 모서리로 크기를 조절하세요', '', 3400);
+  toast('끌어서 옮기고, 모서리로 크기 조절', '', 2600);
 }
 
 /* ---------------- 내보내기 ---------------- */
