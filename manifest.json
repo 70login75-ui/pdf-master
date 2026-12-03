@@ -1,0 +1,40 @@
+{
+  "name": "새로고침PDF – 무료 PDF 편집·변환",
+  "short_name": "새로고침PDF",
+  "description": "합치기, 나누기, 편집, 서명, 이미지 변환, 압축까지. 파일이 서버로 전송되지 않고 내 기기 안에서만 처리되는 무료 PDF 도구입니다.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#F8FAFC",
+  "theme_color": "#0D9488",
+  "categories": ["productivity", "utilities"],
+  "icons": [
+    {
+      "src": "./assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    { "name": "PDF 편집·서명", "short_name": "편집", "url": "./#/editor" },
+    { "name": "PDF 합치기", "short_name": "합치기", "url": "./#/merge" },
+    { "name": "이미지 → PDF", "short_name": "이미지→PDF", "url": "./#/img2pdf" }
+  ]
+}

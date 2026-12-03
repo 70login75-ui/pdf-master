@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>새로고침PDF – 서버 전송 없는 무료 PDF 도구</title>
+<meta name="description" content="합치기 · 나누기 · 편집 · 서명 · 변환 · 압축까지. 파일이 외부 서버로 올라가지 않고 내 폰 안에서만 처리되는 무료 PDF 도구입니다.">
+<meta name="theme-color" content="#0D9488">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="새로고침PDF">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./assets/icons/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+<header class="app-header">
+  <div class="header-inner">
+    <a class="brand" href="#/" data-nav="home" aria-label="새로고침PDF 홈">
+      <img class="brand-logo" src="./assets/icons/icon-192.png" alt="" width="44" height="44">
+      <span class="brand-text">
+        <span class="brand-name">새로고침PDF</span>
+        <span class="brand-sub">서버 전송 없는 무료 PDF 도구</span>
+      </span>
+    </a>
+    <div class="header-actions">
+      <button class="btn-install" id="btn-install" type="button" hidden>앱 설치</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ================= HOME ================= -->
+  <section class="view" id="view-home">
+    <div class="container">
+
+      <div class="privacy-banner">
+        <span class="check-box" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>
+        </span>
+        <p>파일이 외부 서버로 올라가지 않고 <b>내 폰 안에서만</b> 바로 처리돼요.</p>
+      </div>
+
+      <h2 class="section-title">자주 쓰는 PDF 기능</h2>
+
+      <div class="feature-grid">
+        <button class="feature-card" data-go="merge" type="button">
+          <span class="feature-icon" style="--tint:#ECFDF5;--tone:#0D9488">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="3.5" width="11" height="14" rx="2"/><rect x="4.5" y="6.5" width="11" height="14" rx="2"/></svg>
+          </span>
+          <span class="feature-title">PDF 합치기</span>
+          <span class="feature-desc">여러 PDF 순서를<br>바꿔 1개로 묶기</span>
+        </button>
+
+        <button class="feature-card" data-go="split" type="button">
+          <span class="feature-icon" style="--tint:#EEF2FF;--tone:#4F46E5">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M10 3.5v17"/><path d="M14 9h2.5M14 12h2.5M14 15h2.5"/></svg>
+          </span>
+          <span class="feature-title">나누기 · 추출</span>
+          <span class="feature-desc">원하는 페이지만<br>추출 · 삭제 · 회전</span>
+        </button>
+
+        <button class="feature-card" data-go="img2pdf" type="button">
+          <span class="feature-icon" style="--tint:#FFF7ED;--tone:#EA580C">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l4.5-4.5 3.5 3.5 3-3 5 5"/></svg>
+          </span>
+          <span class="feature-title">이미지 → PDF</span>
+          <span class="feature-desc">사진 여러 장을<br>PDF 1개로 변환</span>
+        </button>
+
+        <button class="feature-card" data-go="pdf2img" type="button">
+          <span class="feature-icon" style="--tint:#F5F3FF;--tone:#7C3AED">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v11"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M4.5 16.5v2a2 2 0 002 2h11a2 2 0 002-2v-2"/></svg>
+          </span>
+          <span class="feature-title">PDF → 이미지</span>
+          <span class="feature-desc">각 페이지를 고화질<br>PNG/JPG로 저장</span>
+        </button>
+
+        <button class="feature-card" data-go="editor" type="button">
+          <span class="feature-icon" style="--tint:#FEFCE8;--tone:#CA8A04">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16.5 4.5l3 3L9 18l-4 1 1-4z"/><path d="M4.5 21h15"/></svg>
+          </span>
+          <span class="feature-title">서명 · 글자 넣기</span>
+          <span class="feature-desc">손글씨 서명 · 날짜<br>텍스트 추가</span>
+        </button>
+
+        <button class="feature-card" data-go="compress" type="button">
+          <span class="feature-icon" style="--tint:#F1F5F9;--tone:#475569">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 9h6M9 13h6"/></svg>
+          </span>
+          <span class="feature-title">압축 · 워터마크</span>
+          <span class="feature-desc">용량 줄이기 및<br>보호 문구 삽입</span>
+        </button>
+      </div>
+
+      <div class="open-file-card">
+        <h3>PDF 또는 사진 바로 열기</h3>
+        <p>원하는 기능을 누르거나 여기서 파일을 고르세요</p>
+        <label class="btn btn-orange btn-block" for="file-home">
+          폰에서 파일 선택
+          <input id="file-home" type="file" accept="application/pdf,image/*" multiple hidden>
+        </label>
+        <span class="open-hint">PDF 1개 → 편집 · 여러 개 → 합치기 · 사진 → 이미지→PDF</span>
+      </div>
+
+      <div class="trust-row">
+        <div class="trust-item">
+          <span class="trust-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5.5c0 4.6-3 8.2-7 9.5-4-1.3-7-4.9-7-9.5V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
+          <div><strong>서버 전송 없음</strong><span>파일은 기기 메모리에서만 처리되고 어디에도 저장되지 않아요.</span></div>
+        </div>
+        <div class="trust-item">
+          <span class="trust-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.4 3.1-6 7-6s7 2.6 7 6"/></svg></span>
+          <div><strong>로그인 · 결제 없음</strong><span>회원가입도, 워터마크 강제도, 하루 제한도 없어요.</span></div>
+        </div>
+        <div class="trust-item">
+          <span class="trust-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.5A2.5 2.5 0 016.5 5h4l2 2.5h5A2.5 2.5 0 0120 10v7a2.5 2.5 0 01-2.5 2.5h-11A2.5 2.5 0 014 17z"/></svg></span>
+          <div><strong>홈 화면에 설치</strong><span>앱처럼 설치해 두면 인터넷 없이도 열려요.</span></div>
+        </div>
+      </div>
+
+      <details class="faq">
+        <summary>자주 묻는 질문</summary>
+        <dl>
+          <dt>한글이 깨지지 않나요?</dt>
+          <dd>글자·날짜·워터마크는 기기의 한글 글꼴로 고해상도 이미지로 그려 PDF에 얹기 때문에 깨지지 않아요.</dd>
+          <dt>파일이 정말 서버로 안 가나요?</dt>
+          <dd>네. 이 앱에는 서버가 없습니다. 모든 변환은 브라우저 안에서 이뤄지고, 새로고침하면 메모리에서 사라져요.</dd>
+          <dt>큰 파일도 되나요?</dt>
+          <dd>수십 MB까지는 대부분 기기에서 처리되지만, 폰 성능에 따라 느릴 수 있어요. 그럴 때는 페이지를 나눠 작업해 주세요.</dd>
+        </dl>
+      </details>
+    </div>
+  </section>
+
+  <!-- ================= EDITOR ================= -->
+  <section class="view view-editor" id="view-editor" hidden>
+    <div class="ed-topbar">
+      <button class="btn-icon" data-nav="home" aria-label="홈으로">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <div class="ed-fileinfo">
+        <span class="ed-filename" id="ed-filename">문서.pdf</span>
+        <span class="ed-pageinfo" id="ed-pageinfo">1 / 1 페이지</span>
+      </div>
+      <button class="btn btn-teal btn-sm" id="ed-save" type="button">PDF 저장</button>
+    </div>
+
+    <div class="ed-main">
+      <aside class="ed-pages" id="ed-pages" aria-label="페이지 목록"></aside>
+      <div class="ed-stage" id="ed-stage">
+        <div class="ed-empty" id="ed-empty">
+          <div class="drop-zone drop-zone-inline" data-drop="editor">
+            <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="M7.5 8.5L12 4l4.5 4.5"/><path d="M4.5 14v4a2 2 0 002 2h11a2 2 0 002-2v-4"/></svg>
+            <strong>편집할 PDF를 불러오세요</strong>
+            <span>글자 · 가리기 · 서명 · 펜으로 고칠 수 있어요</span>
+            <label class="btn btn-teal btn-block" for="file-editor">PDF 선택
+              <input id="file-editor" type="file" accept="application/pdf" hidden>
+            </label>
+          </div>
+        </div>
+        <div class="ed-pagebox" id="ed-pagebox" hidden>
+          <canvas id="ed-canvas"></canvas>
+          <canvas id="ed-overlay" class="ed-overlay"></canvas>
+          <div class="ed-loading" id="ed-loading" hidden><span class="spinner"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ed-props" id="ed-props" hidden></div>
+
+    <div class="ed-toolbar" id="ed-toolbar">
+      <div class="ed-tools" role="toolbar" aria-label="편집 도구">
+        <button class="tool-btn is-active" data-tool="select" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3l14 7.5-6 1.5-3 6z"/></svg><span>선택</span>
+        </button>
+        <button class="tool-btn" data-tool="text" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6.5V5h14v1.5"/><path d="M12 5v14"/><path d="M9 19h6"/></svg><span>글자</span>
+        </button>
+        <button class="tool-btn" data-tool="whiteout" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="16" height="12" rx="2"/><path d="M8 12h8"/></svg><span>가리기</span>
+        </button>
+        <button class="tool-btn" data-tool="sign" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17c3.5-.5 4.5-9 6.5-9s1 7 3 7 2-3 3.5-3"/><path d="M4 20.5h16"/></svg><span>서명</span>
+        </button>
+        <button class="tool-btn" data-tool="stamp" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="12" width="16" height="8" rx="2"/><path d="M9 12V9a3 3 0 116 0v3"/></svg><span>도장</span>
+        </button>
+        <button class="tool-btn" data-tool="pen" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16.5 4.5l3 3L8 19l-4 1 1-4z"/></svg><span>펜</span>
+        </button>
+        <button class="tool-btn" data-tool="highlight" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16l7-7 4 4-7 7z"/><path d="M11 5l4 4"/><path d="M4 20.5h7"/></svg><span>형광펜</span>
+        </button>
+        <button class="tool-btn" data-tool="undo" id="ed-undo" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7L4 12l5 5"/><path d="M4 12h10a6 6 0 016 6v1"/></svg><span>되돌리기</span>
+        </button>
+        <button class="tool-btn" data-tool="delete" id="ed-delete" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9 7V4.5h6V7"/><path d="M6.5 7l1 13h9l1-13"/></svg><span>삭제</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MERGE ================= -->
+  <section class="view" id="view-merge" hidden>
+    <div class="container">
+      <div class="tool-head">
+        <button class="btn-icon" data-nav="home" aria-label="뒤로"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <div><h1>PDF 합치기</h1><p>여러 PDF를 원하는 순서로 하나로 묶어요</p></div>
+      </div>
+      <label class="drop-zone" for="file-merge">
+        <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="M7.5 8.5L12 4l4.5 4.5"/><path d="M4.5 14v4a2 2 0 002 2h11a2 2 0 002-2v-4"/></svg>
+        <strong>PDF 파일 추가</strong><span>여러 개를 한 번에 고를 수 있어요</span>
+        <input id="file-merge" type="file" accept="application/pdf" multiple hidden>
+      </label>
+      <div id="merge-list" class="file-list"></div>
+      <div class="action-bar" id="merge-actions" hidden>
+        <button class="btn btn-teal btn-block" id="btn-merge-run" type="button">1개 PDF로 합치기</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SPLIT ================= -->
+  <section class="view" id="view-split" hidden>
+    <div class="container">
+      <div class="tool-head">
+        <button class="btn-icon" data-nav="home" aria-label="뒤로"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <div><h1>나누기 · 추출</h1><p>필요한 페이지만 골라 새 PDF로</p></div>
+      </div>
+      <label class="drop-zone" for="file-split">
+        <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="M7.5 8.5L12 4l4.5 4.5"/><path d="M4.5 14v4a2 2 0 002 2h11a2 2 0 002-2v-4"/></svg>
+        <strong>PDF 파일 선택</strong><span>페이지를 골라 추출하거나 나눠요</span>
+        <input id="file-split" type="file" accept="application/pdf" hidden>
+      </label>
+      <div id="split-body" hidden>
+        <div class="panel">
+          <div class="panel-row">
+            <label class="field grow"><span>페이지 범위</span><input id="split-range" type="text" placeholder="예: 1-3, 5, 8"></label>
+            <button class="btn btn-ghost btn-sm" id="split-all" type="button">전체</button>
+            <button class="btn btn-ghost btn-sm" id="split-none" type="button">해제</button>
+          </div>
+          <p class="hint" id="split-count">선택된 페이지 0개</p>
+        </div>
+        <div class="page-grid" id="split-grid"></div>
+        <div class="action-bar">
+          <button class="btn btn-teal btn-block" id="btn-split-extract" type="button">선택 페이지만 새 PDF로</button>
+          <button class="btn btn-outline btn-block" id="btn-split-separate" type="button">각 페이지를 개별 PDF로 (ZIP)</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= IMAGE → PDF ================= -->
+  <section class="view" id="view-img2pdf" hidden>
+    <div class="container">
+      <div class="tool-head">
+        <button class="btn-icon" data-nav="home" aria-label="뒤로"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <div><h1>이미지 → PDF</h1><p>사진을 순서대로 PDF 한 개로</p></div>
+      </div>
+      <label class="drop-zone" for="file-img2pdf">
+        <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l4.5-4.5 3.5 3.5 3-3 5 5"/></svg>
+        <strong>사진 추가</strong><span>JPG · PNG · WEBP 여러 장 선택</span>
+        <input id="file-img2pdf" type="file" accept="image/*" multiple hidden>
+      </label>
+      <div class="file-list" id="img-list"></div>
+      <div id="img2pdf-options" class="panel" hidden>
+        <div class="panel-row">
+          <label class="field"><span>용지 크기</span>
+            <select id="img2pdf-size">
+              <option value="auto">사진 비율 그대로</option>
+              <option value="a4">A4 세로</option>
+              <option value="a4l">A4 가로</option>
+            </select>
+          </label>
+          <label class="field"><span>여백</span>
+            <select id="img2pdf-margin">
+              <option value="0">없음</option>
+              <option value="20" selected>20pt</option>
+              <option value="40">40pt</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <div class="action-bar" id="img2pdf-actions" hidden>
+        <button class="btn btn-orange btn-block" id="btn-img2pdf-run" type="button">PDF 만들기</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PDF → IMAGE ================= -->
+  <section class="view" id="view-pdf2img" hidden>
+    <div class="container">
+      <div class="tool-head">
+        <button class="btn-icon" data-nav="home" aria-label="뒤로"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <div><h1>PDF → 이미지</h1><p>페이지를 고화질 PNG · JPG로</p></div>
+      </div>
+      <label class="drop-zone" for="file-pdf2img">
+        <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="M7.5 8.5L12 4l4.5 4.5"/><path d="M4.5 14v4a2 2 0 002 2h11a2 2 0 002-2v-4"/></svg>
+        <strong>PDF 파일 선택</strong><span>페이지별로 이미지로 바꿔요</span>
+        <input id="file-pdf2img" type="file" accept="application/pdf" hidden>
+      </label>
+      <div id="pdf2img-body" hidden>
+        <div class="panel">
+          <div class="panel-row">
+            <label class="field"><span>해상도</span>
+              <select id="p2i-dpi">
+                <option value="1.5">보통 (150dpi)</option>
+                <option value="2.5" selected>고화질 (250dpi)</option>
+                <option value="4">최고화질 (400dpi)</option>
+              </select>
+            </label>
+            <label class="field"><span>형식</span>
+              <select id="p2i-format">
+                <option value="png" selected>PNG</option>
+                <option value="jpg">JPG</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <div class="progress" id="p2i-progress" hidden><div class="progress-bar" id="p2i-bar"></div><span id="p2i-progress-text"></span></div>
+        <div class="page-grid" id="p2i-grid"></div>
+        <div class="action-bar">
+          <button class="btn btn-teal btn-block" id="btn-p2i-zip" type="button">모두 ZIP으로 저장</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= COMPRESS / WATERMARK ================= -->
+  <section class="view" id="view-compress" hidden>
+    <div class="container">
+      <div class="tool-head">
+        <button class="btn-icon" data-nav="home" aria-label="뒤로"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <div><h1>압축 · 워터마크</h1><p>용량을 줄이고 보호 문구를 넣어요</p></div>
+      </div>
+      <label class="drop-zone" for="file-compress">
+        <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="M7.5 8.5L12 4l4.5 4.5"/><path d="M4.5 14v4a2 2 0 002 2h11a2 2 0 002-2v-4"/></svg>
+        <strong>PDF 파일 선택</strong><span>압축하거나 워터마크를 넣어요</span>
+        <input id="file-compress" type="file" accept="application/pdf" hidden>
+      </label>
+      <div id="compress-body" hidden>
+        <div class="tabs" role="tablist">
+          <button class="tab is-active" data-tab="compress" type="button" role="tab">용량 줄이기</button>
+          <button class="tab" data-tab="watermark" type="button" role="tab">워터마크</button>
+        </div>
+
+        <div class="tab-panel" data-panel="compress">
+          <div class="panel">
+            <div class="panel-row">
+              <label class="field"><span>품질</span>
+                <select id="cmp-quality">
+                  <option value="0.5">낮음 (용량 최소)</option>
+                  <option value="0.68" selected>보통 (추천)</option>
+                  <option value="0.85">높음 (화질 우선)</option>
+                </select>
+              </label>
+              <label class="field"><span>해상도</span>
+                <select id="cmp-scale">
+                  <option value="1.2">낮음</option>
+                  <option value="1.8" selected>보통</option>
+                  <option value="2.5">높음</option>
+                </select>
+              </label>
+            </div>
+            <p class="hint">글자가 많은 문서는 화질이 부드러워질 수 있어요. 스캔 문서에 가장 잘 맞아요.</p>
+          </div>
+          <div class="action-bar"><button class="btn btn-teal btn-block" id="btn-cmp-run" type="button">압축하기</button></div>
+        </div>
+
+        <div class="tab-panel" data-panel="watermark" hidden>
+          <div class="panel">
+            <label class="field"><span>문구</span><input id="wm-text" type="text" value="대외비" maxlength="40"></label>
+            <div class="field-grid">
+              <label class="field"><span>색상</span><input id="wm-color" type="color" value="#EA580C"></label>
+              <label class="field"><span>진하기</span><input id="wm-opacity" type="range" min="5" max="80" value="22"></label>
+              <label class="field"><span>크기</span><input id="wm-size" type="range" min="20" max="140" value="72"></label>
+              <label class="field"><span>각도</span><input id="wm-angle" type="range" min="-90" max="90" value="-35"></label>
+              <label class="field"><span>배치</span>
+                <select id="wm-layout"><option value="center" selected>가운데 1개</option><option value="tile">바둑판 반복</option></select>
+              </label>
+            </div>
+            <canvas id="wm-preview" class="wm-preview" height="260"></canvas>
+          </div>
+          <div class="action-bar"><button class="btn btn-teal btn-block" id="btn-wm-run" type="button">워터마크 넣기</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="app-footer">
+  <p>무료 · 로그인 없음 · 오프라인 PWA 지원</p>
+  <p class="footer-note">새로고침PDF는 파일을 서버로 보내지 않습니다 · v1.0</p>
+</footer>
+
+<!-- ============ 공통: 텍스트 편집 시트 ============ -->
+<div class="sheet-backdrop" id="sheet-backdrop" hidden></div>
+<div class="sheet" id="sheet-text" hidden role="dialog" aria-modal="true" aria-label="글자 넣기">
+  <div class="sheet-handle"></div>
+  <h3>글자 · 날짜 넣기</h3>
+  <textarea id="txt-input" rows="2" placeholder="넣을 문구를 입력하세요&#10;예) 2026년 12월 3일"></textarea>
+  <div class="quick-insert">
+    <button type="button" data-quick="date">오늘 날짜</button>
+    <button type="button" data-quick="sign">서명</button>
+    <button type="button" data-quick="confirm">확인필</button>
+  </div>
+  <div class="sheet-row">
+    <label class="field"><span>크기</span><input id="txt-size" type="range" min="8" max="72" value="18"><b id="txt-size-val">18</b></label>
+    <label class="field"><span>색상</span><input id="txt-color" type="color" value="#111827"></label>
+    <label class="field"><span>굵기</span><button class="chip-toggle" id="txt-bold" type="button" aria-pressed="false">굵게</button></label>
+  </div>
+  <div class="sheet-actions">
+    <button class="btn btn-ghost" id="txt-cancel" type="button">취소</button>
+    <button class="btn btn-teal" id="txt-apply" type="button">넣기</button>
+  </div>
+</div>
+
+<!-- ============ 공통: 서명 그리기 ============ -->
+<div class="sheet sheet-tall" id="sheet-sign" hidden role="dialog" aria-modal="true" aria-label="손글씨 서명">
+  <div class="sheet-handle"></div>
+  <h3>손글씨 서명</h3>
+  <p class="sheet-desc">아래 칸에 손가락이나 마우스로 서명하세요</p>
+  <div class="sign-pad-wrap">
+    <canvas id="sign-pad" width="700" height="280"></canvas>
+    <span class="sign-guide" id="sign-guide">여기에 서명</span>
+  </div>
+  <div class="sheet-row">
+    <label class="field"><span>굵기</span><input id="sign-width" type="range" min="1" max="8" value="3"></label>
+    <label class="field"><span>색상</span><input id="sign-color" type="color" value="#111827"></label>
+  </div>
+  <div class="sheet-actions">
+    <button class="btn btn-ghost" id="sign-clear" type="button">지우기</button>
+    <button class="btn btn-ghost" id="sign-cancel" type="button">취소</button>
+    <button class="btn btn-teal" id="sign-apply" type="button">서명 넣기</button>
+  </div>
+</div>
+
+<!-- ============ 공통: 설치 안내 ============ -->
+<div class="sheet" id="sheet-install" hidden role="dialog" aria-modal="true" aria-label="앱 설치 안내">
+  <div class="sheet-handle"></div>
+  <h3>새로고침PDF 앱으로 설치</h3>
+  <p class="sheet-desc">홈 화면에 추가하면 앱처럼 열리고, 인터넷 없이도 사용할 수 있어요.</p>
+  <ol class="install-steps" id="install-steps">
+    <li><b>안드로이드 크롬</b> — 오른쪽 위 ⋮ 메뉴 → <b>앱 설치</b> 또는 <b>홈 화면에 추가</b></li>
+    <li><b>아이폰 사파리</b> — 아래 공유 버튼 → <b>홈 화면에 추가</b></li>
+    <li><b>PC 크롬·엣지</b> — 주소창 오른쪽 설치 아이콘 클릭</li>
+  </ol>
+  <div class="sheet-actions"><button class="btn btn-teal" id="install-close" type="button">확인</button></div>
+</div>
+
+<div class="toast-wrap" id="toast-wrap" aria-live="polite"></div>
+<div class="overlay-busy" id="busy" hidden><div class="busy-card"><span class="spinner"></span><p id="busy-text">처리 중…</p></div></div>
+
+<script src="./vendor/pdf-lib.min.js"></script>
+<script src="./vendor/jszip.min.js"></script>
+<script type="module" src="./js/app.js"></script>
+</body>
+</html>
