@@ -145,6 +145,19 @@ with sync_playwright() as p:
     page.click('#install-close')
 
     print('SW registered:', page.evaluate("async () => { const r = await navigator.serviceWorker.getRegistration(); return r ? r.scope : null; }"))
+
+    # ---- 오프라인 동작 ----
+    page.wait_for_timeout(1200)
+    ctx.set_offline(True)
+    try:
+        page.reload(wait_until='load', timeout=20000)
+        page.wait_for_timeout(1200)
+        offline = page.evaluate("() => ({title: document.title, brand: document.querySelector('.brand-name')?.textContent, cards: document.querySelectorAll('.feature-card').length})")
+        print('OFFLINE', json.dumps(offline, ensure_ascii=False))
+        page.screenshot(path=os.path.join(OUT, 'live-offline.png'))
+    except Exception as e:
+        print('OFFLINE FAILED', str(e)[:200])
+    ctx.set_offline(False)
     ctx.close()
 
     # ---------------- PC ----------------
